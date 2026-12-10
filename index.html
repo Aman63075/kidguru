@@ -14,11 +14,11 @@
 
   <title>Kidguru | Little Steps. Big Learning. — Kids Worksheets & Books</title>
 
-  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans (plus Noto Sans Devanagari for crisp Hindi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Modular Stylesheet with Lenis Integration -->
@@ -35,8 +35,8 @@
 
   <!-- Top Urgency / Trust Announcement Bar -->
   <aside class="announcement-bar">
-    <span>⚡ Instant PDF Download on WhatsApp | Pan-India Courier for Printed Books</span>
-    <span class="badge-lead">🎁 20 FREE SHEETS INSIDE</span>
+    <span data-i18n="announcement">⚡ Instant PDF Download on WhatsApp | Pan-India Courier for Printed Books</span>
+    <span class="badge-lead" data-i18n="announcementBadge">🎁 20 FREE SHEETS INSIDE</span>
   </aside>
 
   <!-- Main Sticky Header -->
@@ -48,23 +48,48 @@
       </a>
 
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#worksheetsCatalog" onclick="selectPrimaryTab('all')">All Worksheets</a>
-        <a href="#worksheetsCatalog" onclick="selectPrimaryTab('class')">By Class</a>
-        <a href="#worksheetsCatalog" onclick="selectPrimaryTab('age')">By Age</a>
-        <a href="#worksheetsCatalog" onclick="selectPrimaryTab('subject')">By Subject</a>
-        <a href="#worksheetsCatalog" onclick="selectPrimaryTab('printed')">Printed Books</a>
-        <a href="#faqSection">FAQ</a>
+        <a href="#worksheetsCatalog" data-i18n="navWorksheets">Worksheets</a>
+        <a href="#gallerySection" data-i18n="navGallery">Gallery</a>
+        <a href="#aboutSection" data-i18n="navAbout">About Us</a>
+        <a href="#askContactSection" data-i18n="navAsk">Ask Us</a>
+        <a href="#contactCard" data-i18n="navContact">Contact Us</a>
       </nav>
 
       <div class="nav-actions">
+        <!-- Bilingual Switcher (English / हिंदी) -->
+        <div class="lang-toggle" role="group" aria-label="Website Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+        </div>
+
+        <button type="button" class="btn-login-nav" id="headerLoginBtn" onclick="handleLoginTriggerClick()">
+          👤 Log in
+        </button>
+
         <button class="btn-claim-free" onclick="openFreeLeadModal()" aria-label="Get 20 Free Sheets">
-          🎁 <span>20 Free Sheets</span>
+          🎁 <span data-i18n="navFreeBtn">20 Free Sheets</span>
         </button>
 
         <button class="cart-btn-trigger" onclick="openCartDrawer()" aria-label="View Shopping Cart">
           🛒
           <span class="cart-count-pill" id="headerCartCounter">0</span>
         </button>
+
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Slide-Down Navigation -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <div class="mobile-nav-links-grid">
+        <a href="#worksheetsCatalog" onclick="closeMobileMenu()" data-i18n="navWorksheets">📚 Worksheets</a>
+        <a href="#gallerySection" onclick="closeMobileMenu()" data-i18n="navGallery">🖼️ Gallery</a>
+        <a href="#aboutSection" onclick="closeMobileMenu()" data-i18n="navAbout">🌟 About Us</a>
+        <a href="#askContactSection" onclick="closeMobileMenu()" data-i18n="navAsk">💬 Ask Us</a>
+        <a href="#contactCard" onclick="closeMobileMenu()" data-i18n="navContact">📞 Contact Us</a>
+        <button type="button" id="mobDrawerLoginBtn" onclick="closeMobileMenu(); handleLoginTriggerClick();">👤 Log in</button>
       </div>
     </div>
   </header>
@@ -75,56 +100,54 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow-badge">
-            <span>✨ Aligned with NEP 2020 ECCE &amp; NIPUN Bharat FLN</span>
+            <span data-i18n="heroEyebrow">✨ Aligned with NEP 2020 ECCE &amp; NIPUN Bharat FLN</span>
           </div>
 
           <h1>
-            Little Steps.<br>
-            <span class="brush-highlight">Big Learning.</span>
+            <span data-i18n="heroTitle1">Little Steps.</span><br>
+            <span class="brush-highlight" data-i18n="heroTitle2">Big Learning.</span>
           </h1>
 
-          <p>
+          <p data-i18n="heroSubtitle">
             Affordable, joyful, and curriculum-aligned Hindi &amp; English printable worksheets and spiral practice
             books. Specially designed for curious Indian minds aged 2 to 8+.
           </p>
 
           <div class="hero-buttons">
-            <button class="btn btn-yellow"
+            <button class="btn btn-yellow" data-i18n="heroExploreBtn"
               onclick="document.getElementById('worksheetsCatalog').scrollIntoView({behavior:'smooth'})">
               Explore Learning Packs →
             </button>
-            <button class="btn btn-outline" onclick="openFreeLeadModal()">
+            <button class="btn btn-outline" data-i18n="heroFreeBtn" onclick="openFreeLeadModal()">
               🎁 Get 20 Free Worksheets
             </button>
           </div>
 
           <div class="trust-badges-row">
-            <span>⚡ Instant Printable PDF</span>
-            <span>📦 Doorstep Book Delivery</span>
-            <span>अ / A Hindi &amp; English Bilingual</span>
+            <span data-i18n="trustPdf">⚡ Instant Printable PDF</span>
+            <span data-i18n="trustCourier">📦 Doorstep Book Delivery</span>
+            <span data-i18n="trustBilingual">अ / A Hindi &amp; English Bilingual</span>
           </div>
         </div>
 
         <!-- Interactive Hero Showcase Card with Floating Chips -->
         <div class="hero-preview-card">
-          <div class="hero-card-floating-badge">100% School Ready</div>
-          <span class="float-chip-1">⭐ 100% Print Ready</span>
-          <span class="float-chip-2">🌿 Screen-Free Fun</span>
+          <div class="hero-card-floating-badge" data-i18n="heroCardBadge">100% School Ready</div>
+          <span class="float-chip-1" data-i18n="heroFloat1">⭐ 100% Print Ready</span>
+          <span class="float-chip-2" data-i18n="heroFloat2">🌿 Screen-Free Fun</span>
 
-          <h2 class="hero-card-title">🧒 Give Your Child the Best Start</h2>
-          <p style="font-size: 13px; color: var(--ink-secondary); margin-bottom: 12px;">
+          <h2 class="hero-card-title" data-i18n="heroCardTitle">🧒 Give Your Child the Best Start</h2>
+          <p style="font-size: 13px; color: var(--ink-secondary); margin-bottom: 12px;" data-i18n="heroCardDesc">
             Pre-writing strokes, Alphabet A-Z, Hindi Swar-Vyanjan, Phonics, Number Writing, Addition &amp; Fun Mazes.
           </p>
 
           <div class="hero-free-box">
             <div class="free-gift-icon">🎁</div>
             <div>
-              <strong style="color: var(--navy); font-size: 14px; display: block;">Free Starter Pack (20
-                Sheets)</strong>
-              <small style="color: var(--ink-muted); font-size: 12px;">Instant sample PDF for Nursery &amp;
-                Kindergarten.</small>
+              <strong style="color: var(--navy); font-size: 14px; display: block;" data-i18n="heroFreeTitle">Free Starter Pack (20 Sheets)</strong>
+              <small style="color: var(--ink-muted); font-size: 12px;" data-i18n="heroFreeSub">Instant sample PDF for Nursery &amp; Kindergarten.</small>
               <div style="margin-top: 8px;">
-                <button class="btn btn-navy" style="padding: 7px 16px; font-size: 12px;" onclick="openFreeLeadModal()">
+                <button class="btn btn-navy" style="padding: 7px 16px; font-size: 12px;" onclick="openFreeLeadModal()" data-i18n="heroClaimBtn">
                   Claim Free PDF 📥
                 </button>
               </div>
@@ -141,28 +164,28 @@
           <div class="metric-icon">🧒</div>
           <div class="metric-text">
             <strong data-counter-target="10000" data-counter-suffix="+">10,000+</strong>
-            <small>Practicing Daily Across India</small>
+            <small data-i18n="metricKidsSub">Practicing Daily Across India</small>
           </div>
         </div>
         <div class="metric-item">
           <div class="metric-icon">🏫</div>
           <div class="metric-text">
             <strong data-counter-target="500" data-counter-suffix="+">500+</strong>
-            <small>&amp; Tutors Use Our Packs</small>
+            <small data-i18n="metricSchoolsSub">&amp; Tutors Use Our Packs</small>
           </div>
         </div>
         <div class="metric-item">
           <div class="metric-icon">⭐</div>
           <div class="metric-text">
-            <strong>4.9 / 5 Rating</strong>
-            <small>Loved by Indian Parents</small>
+            <strong data-i18n="metricRatingTitle">4.9 / 5 Rating</strong>
+            <small data-i18n="metricRatingSub">Loved by Indian Parents</small>
           </div>
         </div>
         <div class="metric-item">
           <div class="metric-icon">🖨️</div>
           <div class="metric-text">
-            <strong>Ink-Friendly</strong>
-            <small>Prints Clean on Any Printer</small>
+            <strong data-i18n="metricInkTitle">Ink-Friendly</strong>
+            <small data-i18n="metricInkSub">Prints Clean on Any Printer</small>
           </div>
         </div>
       </div>
@@ -174,9 +197,9 @@
         <div class="bundle-glow-blob"></div>
         <div class="bundle-grid">
           <div>
-            <span class="bundle-tag-pill">🔥 MOST POPULAR ALL-IN-ONE BUNDLE</span>
-            <h2 class="bundle-title">"My First Learning Bundle" (230 Sheets)</h2>
-            <p class="bundle-desc">
+            <span class="bundle-tag-pill" data-i18n="bundleTag">🔥 MOST POPULAR ALL-IN-ONE BUNDLE</span>
+            <h2 class="bundle-title" data-i18n="bundleTitle">"My First Learning Bundle" (230 Sheets)</h2>
+            <p class="bundle-desc" data-i18n="bundleDesc">
               Specially designed for Ages 3–5 (Nursery &amp; LKG). Covers all foundational subjects in one place with
               high-resolution printable worksheets.
             </p>
@@ -192,19 +215,18 @@
           </div>
 
           <div class="bundle-action-box">
-            <span class="save-pill">SAVE 42% TODAY</span>
+            <span class="save-pill" data-i18n="bundleSave">SAVE 42% TODAY</span>
             <div class="bundle-price-wrap">
               <span class="bundle-current-price">₹699</span>
               <span class="bundle-old-price">₹1,199</span>
             </div>
-            <p style="font-size: 12px; color: var(--ink-muted); margin-bottom: 14px;">Printable High-Res PDF (230
-              Worksheets)</p>
+            <p style="font-size: 12px; color: var(--ink-muted); margin-bottom: 14px;" data-i18n="bundleFormat">Printable High-Res PDF (230 Worksheets)</p>
             <div style="display: flex; gap: 8px;">
-              <button class="btn btn-navy" style="flex: 1;" onclick="addMegaBundleToCart()">
+              <button class="btn btn-navy" style="flex: 1;" onclick="addMegaBundleToCart()" data-i18n="bundleAddBtn">
                 + Add Bundle
               </button>
               <button class="btn-card-preview" style="padding: 10px 16px;"
-                onclick="openPreviewModal('complete-nursery-200')">
+                onclick="openPreviewModal('complete-nursery-200')" data-i18n="previewBtn">
                 Preview
               </button>
             </div>
@@ -216,25 +238,25 @@
     <!-- Worksheets Catalog with 4-Way Discovery Engine -->
     <section class="container catalog-section reveal-on-scroll" id="worksheetsCatalog">
       <div class="section-head">
-        <h2 class="section-title">Explore Learning Packs</h2>
-        <p class="section-subtitle">Find the exact worksheets your child needs by Class, Age, Subject, or Format.</p>
+        <h2 class="section-title" data-i18n="catalogTitle">Explore Learning Packs</h2>
+        <p class="section-subtitle" data-i18n="catalogSubtitle">Find the exact worksheets your child needs by Class, Age, Subject, or Format.</p>
       </div>
 
       <!-- Primary 4-Way Segment Switcher -->
       <nav class="primary-tabs-nav" id="primaryTabsNav" aria-label="Catalog Filtering Dimensions">
-        <button class="tab-btn active" data-tab="all" onclick="selectPrimaryTab('all')">
+        <button class="tab-btn active" data-tab="all" onclick="selectPrimaryTab('all')" data-i18n="tabAll">
           ⚡ All Packs
         </button>
-        <button class="tab-btn" data-tab="class" onclick="selectPrimaryTab('class')">
+        <button class="tab-btn" data-tab="class" onclick="selectPrimaryTab('class')" data-i18n="tabClass">
           🎒 By Class
         </button>
-        <button class="tab-btn" data-tab="age" onclick="selectPrimaryTab('age')">
+        <button class="tab-btn" data-tab="age" onclick="selectPrimaryTab('age')" data-i18n="tabAge">
           👶 By Age
         </button>
-        <button class="tab-btn" data-tab="subject" onclick="selectPrimaryTab('subject')">
+        <button class="tab-btn" data-tab="subject" onclick="selectPrimaryTab('subject')" data-i18n="tabSubject">
           📚 By Subject
         </button>
-        <button class="tab-btn" data-tab="printed" onclick="selectPrimaryTab('printed')">
+        <button class="tab-btn" data-tab="printed" onclick="selectPrimaryTab('printed')" data-i18n="tabPrinted">
           📦 Printed Books
         </button>
       </nav>
@@ -248,26 +270,26 @@
       <div class="controls-bar">
         <div class="search-field-wrap">
           <span class="search-field-icon">🔍</span>
-          <input type="search" id="catalogSearchInput" placeholder="Search phonics, Hindi swar, addition, cursive..."
-            aria-label="Search learning packs">
+          <input type="search" id="catalogSearchInput" data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search phonics, Hindi swar, addition, cursive..." aria-label="Search learning packs">
         </div>
 
         <select class="sort-dropdown" id="catalogSortSelect" aria-label="Sort products">
-          <option value="featured">Featured Packs</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
-          <option value="sheets">Most Worksheets</option>
-          <option value="rating">Highest Rated</option>
+          <option value="featured" data-i18n="sortFeatured">Featured Packs</option>
+          <option value="price-low" data-i18n="sortLow">Price: Low to High</option>
+          <option value="price-high" data-i18n="sortHigh">Price: High to Low</option>
+          <option value="sheets" data-i18n="sortSheets">Most Worksheets</option>
+          <option value="rating" data-i18n="sortRating">Highest Rated</option>
         </select>
 
-        <button class="btn-clear-filters" id="clearFiltersBtn" onclick="clearAllFilters()" style="display: none;">
+        <button class="btn-clear-filters" id="clearFiltersBtn" onclick="clearAllFilters()" style="display: none;" data-i18n="clearFilters">
           ✕ Clear Filters
         </button>
       </div>
 
       <!-- Dynamic Quick Suggestion Keyword Pills -->
       <div class="quick-keywords-bar" aria-label="Popular search topics">
-        <span class="quick-keywords-label">Quick:</span>
+        <span class="quick-keywords-label" data-i18n="quickLabel">Quick:</span>
         <button class="quick-tag-pill" onclick="quickSearchKeyword('Alphabet')">🔤 Alphabet A-Z</button>
         <button class="quick-tag-pill" onclick="quickSearchKeyword('Hindi Swar')">अ Swar Vyanjan</button>
         <button class="quick-tag-pill" onclick="quickSearchKeyword('Phonics')">🗣️ Phonics &amp; CVC</button>
@@ -289,52 +311,130 @@
       <!-- Empty State -->
       <div class="catalog-empty-state" id="catalogEmptyState" style="display: none;">
         <div style="font-size: 48px; margin-bottom: 10px;">🔍</div>
-        <h3 style="color: var(--navy); margin-bottom: 6px;">No learning packs found</h3>
-        <p style="color: var(--ink-secondary); font-size: 14px; margin-bottom: 18px;">Try clearing filters or search for
+        <h3 style="color: var(--navy); margin-bottom: 6px;" data-i18n="emptyTitle">No learning packs found</h3>
+        <p style="color: var(--ink-secondary); font-size: 14px; margin-bottom: 18px;" data-i18n="emptyDesc">Try clearing filters or search for
           another keyword.</p>
-        <button class="btn btn-outline" onclick="clearAllFilters()">View All Packs</button>
+        <button class="btn btn-outline" onclick="clearAllFilters()" data-i18n="emptyBtn">View All Packs</button>
       </div>
     </section>
 
-    <!-- Why Parents & Teachers Love Kidguru (Value Props) -->
-    <section class="container value-props-section reveal-on-scroll" aria-label="Value Propositions">
-      <h2 class="section-title" style="text-align: center; margin-bottom: 24px;">Why Parents &amp; Teachers Love Kidguru
-      </h2>
-      <div class="props-grid">
-        <div class="prop-card">
-          <div class="prop-icon-box">🖨️</div>
-          <div>
-            <h4>Printer &amp; Ink Friendly</h4>
-            <p>Clean borders and crisp outlines save black &amp; color ink while printing at home on standard A4 paper.
-            </p>
-          </div>
+    <!-- MIDDLE SECTION: HOW IT WORKS (4-STEP PROCESS EXPLANATION) -->
+    <section class="container how-it-works-section reveal-on-scroll" id="howItWorksSection" aria-label="How Kidguru Works">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+        <h2 class="section-title" data-i18n="howTitle">How Kidguru Works</h2>
+        <p class="section-subtitle" data-i18n="howSubtitle">From choosing a pack to joyful screen-free practice — it takes less than 2 minutes!</p>
+      </div>
+
+      <div class="steps-flow-grid">
+        <article class="step-process-card">
+          <span class="step-num-badge">01</span>
+          <span class="step-process-icon">🎒</span>
+          <h3 data-i18n="howStep1Title">1. Pick Class, Age or Subject</h3>
+          <p data-i18n="howStep1Desc">Browse our NEP-aligned PDF packs or printed spiral books organized by Nursery, LKG, UKG, Class 1–2, Age, and Subject.</p>
+        </article>
+
+        <article class="step-process-card">
+          <span class="step-num-badge">02</span>
+          <span class="step-process-icon">💬</span>
+          <h3 data-i18n="howStep2Title">2. Preview &amp; Order via WhatsApp</h3>
+          <p data-i18n="howStep2Desc">Check sample worksheet pages, add your packs to cart, and confirm your order with one tap on WhatsApp.</p>
+        </article>
+
+        <article class="step-process-card">
+          <span class="step-num-badge">03</span>
+          <span class="step-process-icon">⚡</span>
+          <h3 data-i18n="howStep3Title">3. Instant PDF or Home Delivery</h3>
+          <p data-i18n="howStep3Desc">PDF download links arrive instantly on WhatsApp &amp; email. Printed 100 GSM books ship via courier in 3–5 days.</p>
+        </article>
+
+        <article class="step-process-card">
+          <span class="step-num-badge">04</span>
+          <span class="step-process-icon">🖨️</span>
+          <h3 data-i18n="howStep4Title">4. Print &amp; Learn Screen-Free</h3>
+          <p data-i18n="howStep4Desc">Print anytime on standard A4 paper (even black &amp; white) and build a fun 20-minute daily learning habit.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY PARENTS TRUST KIDGURU (ATTRACTIVE 4-PILLAR SECTION) -->
+    <section class="trust-pillars-section reveal-on-scroll" id="whyTrustSection" aria-label="Why Parents Trust Kidguru">
+      <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+          <span class="trust-section-eyebrow" data-i18n="parentsTrustTag">❤️ TRUSTED BY 10,000+ INDIAN FAMILIES</span>
+          <h2 class="section-title" data-i18n="parentsTrustTitle">Why Parents Trust Kidguru</h2>
+          <p class="section-subtitle" data-i18n="parentsTrustSubtitle">Thoughtfully crafted activities that transform daily playtime into lasting foundational growth.</p>
         </div>
 
-        <div class="prop-card">
-          <div class="prop-icon-box">🇮🇳</div>
-          <div>
-            <h4>Hindi &amp; English Bilingual</h4>
-            <p>Complete Swar, Vyanjan, Matras along with Phonics and CVC words tailored for Indian schooling systems.
-            </p>
-          </div>
+        <div class="trust-pillars-grid">
+          <article class="trust-pillar-card" style="--pillar-accent: #1579d0; --pillar-bg: #eaf4fc;">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-circle">📵</div>
+              <span class="pillar-tag" data-i18n="pillar1Badge">01 • Digital Detox</span>
+            </div>
+            <h3 data-i18n="pillar1Title">Less Screen Time</h3>
+            <p data-i18n="pillar1Desc">Replaces addictive mobile videos and cartoons with engaging, hands-on paper-and-pencil activities kids genuinely enjoy.</p>
+          </article>
+
+          <article class="trust-pillar-card" style="--pillar-accent: #0ea666; --pillar-bg: #e6f7ef;">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-circle">🎯</div>
+              <span class="pillar-tag" data-i18n="pillar2Badge">02 • Deep Concentration</span>
+            </div>
+            <h3 data-i18n="pillar2Title">Better Focus</h3>
+            <p data-i18n="pillar2Desc">Structured step-by-step tracing, mazes, and spot-the-difference sheets gradually train young minds to sit calmly and concentrate.</p>
+          </article>
+
+          <article class="trust-pillar-card" style="--pillar-accent: #f97316; --pillar-bg: #fff3e6;">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-circle">✍️</div>
+              <span class="pillar-tag" data-i18n="pillar3Badge">03 • Strong Foundation</span>
+            </div>
+            <h3 data-i18n="pillar3Title">Reading / Writing Skills</h3>
+            <p data-i18n="pillar3Desc">Guided 4-line English, 5-line Hindi Swar-Vyanjan, and Phonics CVC word blending build neat handwriting and early reading confidence.</p>
+          </article>
+
+          <article class="trust-pillar-card" style="--pillar-accent: #7048e8; --pillar-bg: #f3f0ff;">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-circle">🧠</div>
+              <span class="pillar-tag" data-i18n="pillar4Badge">04 • Brain Boosters</span>
+            </div>
+            <h3 data-i18n="pillar4Title">Improve Thinking Capacity</h3>
+            <p data-i18n="pillar4Desc">Logic puzzles, pattern sequences, sorting games, and number comparisons sharpen memory, reasoning, and problem-solving power.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SHOWCASE SECTION -->
+    <section class="container gallery-section reveal-on-scroll" id="gallerySection" aria-label="Worksheet Gallery">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+        <h2 class="section-title" data-i18n="galleryTitle">Inside Our Worksheets &amp; Books (Gallery)</h2>
+        <p class="section-subtitle" data-i18n="gallerySubtitle">Tap any worksheet card below to inspect crisp sample pages, stroke guides, and paper quality.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Populated dynamically via js/app.js -->
+      </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section class="container about-section reveal-on-scroll" id="aboutSection" aria-label="About Kidguru">
+      <div class="about-card">
+        <div>
+          <span class="eyebrow-badge" style="margin-bottom: 10px;" data-i18n="aboutTag">🌟 OUR STORY &amp; MISSION</span>
+          <h2 class="section-title" data-i18n="aboutTitle">About Kidguru Learning</h2>
+          <p style="font-size: 15px; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 12px;" data-i18n="aboutDesc1">
+            Kidguru was started with a simple dream: every child in India deserves joyful, well-structured, bilingual (Hindi &amp; English) learning tools without expensive subscriptions or screen addiction.
+          </p>
+          <p style="font-size: 14px; color: var(--ink-secondary); line-height: 1.65;" data-i18n="aboutDesc2">
+            Today, over 10,000+ parents, 500+ play schools, and private tutors trust Kidguru worksheets to build strong early habits in tracing, phonics, Hindi matras, math, and creative thinking.
+          </p>
         </div>
 
-        <div class="prop-card">
-          <div class="prop-icon-box">📱</div>
-          <div>
-            <h4>Instant WhatsApp Delivery</h4>
-            <p>Receive PDF download links directly on WhatsApp for lifetime access and hassle-free reprinting anytime.
-            </p>
-          </div>
-        </div>
-
-        <div class="prop-card">
-          <div class="prop-icon-box">🏫</div>
-          <div>
-            <h4>Play School &amp; Tutor Approved</h4>
-            <p>Step-by-step difficulty progression from simple strokes to Class 1-2 mastery. Trusted by 500+ educators.
-            </p>
-          </div>
+        <div class="about-stats-stack">
+          <div class="about-stat-pill">🧒 <span data-i18n="aboutStat1">10,000+ Happy Learners</span></div>
+          <div class="about-stat-pill">अ / A <span data-i18n="aboutStat2">Hindi + English Bilingual</span></div>
+          <div class="about-stat-pill">🖨️ <span data-i18n="aboutStat3">100% Ink-Friendly PDFs</span></div>
         </div>
       </div>
     </section>
@@ -342,8 +442,8 @@
     <!-- Social Proof Testimonials -->
     <section class="testimonials-section reveal-on-scroll" aria-label="Parent Reviews">
       <div class="container">
-        <h2 class="section-title" style="text-align: center; margin-bottom: 6px;">Loved by Parents &amp; Educators</h2>
-        <p class="section-subtitle" style="text-align: center; margin-bottom: 26px;">Real stories from families building
+        <h2 class="section-title" style="text-align: center; margin-bottom: 6px;" data-i18n="reviewsTitle">Loved by Parents &amp; Educators</h2>
+        <p class="section-subtitle" style="text-align: center; margin-bottom: 26px;" data-i18n="reviewsSubtitle">Real stories from families building
           daily learning habits with Kidguru.</p>
 
         <div class="testimonials-grid">
@@ -389,10 +489,82 @@
       </div>
     </section>
 
+    <!-- ASK US & CONTACT US SECTION -->
+    <section class="container ask-contact-section reveal-on-scroll" id="askContactSection" aria-label="Ask Us and Contact Us">
+      <div class="ask-contact-grid">
+        <!-- Ask Us Interactive Card -->
+        <div class="ask-card">
+          <h2 class="section-title" style="font-size: 26px;" data-i18n="askTitle">Ask Us Anything</h2>
+          <p class="section-subtitle" style="margin-bottom: 18px;" data-i18n="askSubtitle">Not sure which pack suits your child's level? Ask our curriculum team directly!</p>
+
+          <form onsubmit="submitAskUsForm(event)">
+            <div class="form-field">
+              <label for="askUserName" data-i18n="askNameLabel">Your Name</label>
+              <input type="text" id="askUserName" placeholder="e.g. Priya Verma">
+            </div>
+
+            <div class="form-field">
+              <label for="askChildAge" data-i18n="askAgeLabel">Child's Age / Class</label>
+              <input type="text" id="askChildAge" placeholder="e.g. 4 Years / LKG">
+            </div>
+
+            <div class="form-field">
+              <label for="askUserQuestion" data-i18n="askQuestionLabel">Your Question or Custom Request</label>
+              <textarea id="askUserQuestion" rows="3" required placeholder="e.g. Which pack is best for Hindi Matra practice?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-navy" style="width: 100%;" data-i18n="askSubmitBtn">
+              Send Question on WhatsApp 💬
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Us Card -->
+        <div class="contact-card" id="contactCard">
+          <h2 class="section-title" style="font-size: 26px;" data-i18n="contactTitle">Contact Us</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">Need bulk school orders, tracking help, or guidance? We're just one message away.</p>
+
+          <div class="contact-info-list">
+            <a href="https://wa.me/919120823748" target="_blank" rel="noopener" class="contact-info-item">
+              <div class="contact-info-icon">💬</div>
+              <div>
+                <strong style="display:block; font-size:14px; color:var(--navy);" data-i18n="contactWhatsappTitle">WhatsApp Support (Fastest)</strong>
+                <small style="color:var(--blue); font-weight:700;">+91 91208 23748 ↗</small>
+              </div>
+            </a>
+
+            <a href="mailto:support@kidguru.in" class="contact-info-item">
+              <div class="contact-info-icon">✉️</div>
+              <div>
+                <strong style="display:block; font-size:14px; color:var(--navy);" data-i18n="contactEmailTitle">Email Support</strong>
+                <small style="color:var(--ink-secondary); font-weight:600;">support@kidguru.in</small>
+              </div>
+            </a>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">🕒</div>
+              <div>
+                <strong style="display:block; font-size:14px; color:var(--navy);" data-i18n="contactHoursTitle">Support Hours</strong>
+                <small style="color:var(--ink-secondary);" data-i18n="contactHoursValue">Mon – Sat, 9:30 AM – 7:30 PM IST</small>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">🚚</div>
+              <div>
+                <strong style="display:block; font-size:14px; color:var(--navy);" data-i18n="contactDeliveryTitle">Delivery Coverage</strong>
+                <small style="color:var(--ink-secondary);" data-i18n="contactDeliveryValue">Instant PDF Worldwide • Books Across India</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ Accordion Section -->
     <section class="container faq-section reveal-on-scroll" id="faqSection" aria-label="Frequently Asked Questions">
-      <h2 class="section-title" style="text-align: center; margin-bottom: 6px;">Frequently Asked Questions</h2>
-      <p class="section-subtitle" style="text-align: center; margin-bottom: 28px;">Everything you need to know about our
+      <h2 class="section-title" style="text-align: center; margin-bottom: 6px;" data-i18n="faqTitle">Frequently Asked Questions</h2>
+      <p class="section-subtitle" style="text-align: center; margin-bottom: 28px;" data-i18n="faqSubtitle">Everything you need to know about our
         printable packs and physical books.</p>
 
       <div class="faq-accordion-grid">
@@ -451,7 +623,7 @@
           <p>Little Steps. Big Learning.<br>Affordable early childhood education printable worksheets &amp; practice
             books designed for curious young minds.</p>
           <div style="margin-top: 14px;">
-            <a href="https://wa.me/919900011392" target="_blank" rel="noopener" class="btn btn-yellow"
+            <a href="https://wa.me/919120823748" target="_blank" rel="noopener" class="btn btn-yellow"
               style="padding: 8px 18px; font-size: 13px;">
               💬 Chat on WhatsApp
             </a>
@@ -459,16 +631,16 @@
         </div>
 
         <div>
-          <h4>Curriculum &amp; Categories</h4>
+          <h4>Explore Kidguru</h4>
           <p><a href="#worksheetsCatalog" onclick="selectPrimaryTab('class')">Nursery, LKG, UKG Packs</a></p>
-          <p><a href="#worksheetsCatalog" onclick="selectPrimaryTab('age')">Worksheets by Age (2 to 7+)</a></p>
-          <p><a href="#worksheetsCatalog" onclick="selectPrimaryTab('subject')">Hindi &amp; English Worksheets</a></p>
-          <p><a href="#worksheetsCatalog" onclick="selectPrimaryTab('printed')">Printed Physical Books</a></p>
+          <p><a href="#gallerySection">Worksheet Gallery</a></p>
+          <p><a href="#aboutSection">About Us</a></p>
+          <p><a href="#askContactSection">Ask Us &amp; Contact</a></p>
         </div>
 
         <div>
           <h4>Support &amp; Contact</h4>
-          <p>WhatsApp: +91 9120823748</p>
+          <p>WhatsApp: +91 91208 23748</p>
           <p>Email: support@kidguru.in</p>
           <p>Delivery: Instant PDF &amp; All-India Courier</p>
           <p style="margin-top: 8px; font-size: 12px; color: #a4bede;">Made for Indian learners with ❤️</p>
@@ -486,21 +658,21 @@
   <nav class="mobile-bottom-bar" aria-label="Mobile Bottom Navigation">
     <button class="mob-nav-btn active" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
       <span class="mob-nav-icon">🏠</span>
-      <span>Home</span>
+      <span data-i18n="mobHome">Home</span>
     </button>
     <button class="mob-nav-btn"
       onclick="selectPrimaryTab('class'); document.getElementById('worksheetsCatalog').scrollIntoView({behavior:'smooth'})">
       <span class="mob-nav-icon">🎒</span>
-      <span>By Class</span>
+      <span data-i18n="mobClass">By Class</span>
     </button>
     <button class="mob-nav-btn" onclick="openFreeLeadModal()">
       <span class="mob-nav-icon">🎁</span>
-      <span>Free 20</span>
+      <span data-i18n="mobFree">Free 20</span>
     </button>
     <button class="mob-nav-btn" onclick="openCartDrawer()">
       <span class="mob-nav-icon">🛒</span>
       <span class="mob-nav-badge" id="mobCartCounter">0</span>
-      <span>Cart</span>
+      <span data-i18n="mobCart">Cart</span>
     </button>
   </nav>
 
@@ -633,6 +805,63 @@
 
       <small style="color: var(--ink-muted); font-size: 11px; margin-top: 12px; display: block;">No credit card or
         payment required. 100% Free.</small>
+    </div>
+  </div>
+
+  <!-- Parent / Teacher Log In Modal (Auto-prompts every 55s until logged in) -->
+  <div class="modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-label="Log in to Kidguru">
+    <div class="modal-content-card" style="text-align: center;" data-lenis-prevent>
+      <button class="btn-close-round" style="position: absolute; right: 16px; top: 16px;" onclick="closeLoginModal()"
+        aria-label="Close login modal">×</button>
+
+      <span id="loginAutoBadge" class="pill-tag" style="display:none; background: #fff3cd; color: #856404; font-weight: 800; margin-bottom: 8px;">
+        ⏰ Quick Parent Sign-In
+      </span>
+
+      <div style="font-size: 46px; margin-bottom: 8px;">🎒</div>
+      <h3 style="font-family: var(--font-heading); font-size: 24px; color: var(--navy); margin-bottom: 6px;" data-i18n="loginTitle">
+        Welcome to Kidguru! 👋
+      </h3>
+      <p style="color: var(--ink-secondary); font-size: 13px; line-height: 1.5;" data-i18n="loginSubtitle">
+        Log in to save your cart, unlock member discounts (WELCOME50), and get free weekly worksheets.
+      </p>
+
+      <div class="login-perks-strip">
+        <span class="login-perk-tag">🎁 20 Free Sheets</span>
+        <span class="login-perk-tag">🏷️ Flat ₹50 OFF</span>
+        <span class="login-perk-tag">💾 Save Cart</span>
+      </div>
+
+      <form onsubmit="submitLoginForm(event)" style="text-align: left;">
+        <div class="form-field">
+          <label for="loginUserName" data-i18n="loginNameLabel">Parent / Teacher Name</label>
+          <input type="text" id="loginUserName" required placeholder="e.g. Anjali Verma">
+        </div>
+
+        <div class="form-field">
+          <label for="loginUserContact" data-i18n="loginPhoneLabel">WhatsApp Number or Email</label>
+          <input type="text" id="loginUserContact" required placeholder="e.g. 9876543210 or name@email.com">
+        </div>
+
+        <div class="form-field">
+          <label for="loginUserClass" data-i18n="loginClassLabel">Child's Age / Class</label>
+          <select id="loginUserClass">
+            <option value="Play Group (2-3 yrs)">Play Group (2–3 yrs)</option>
+            <option value="Nursery (3-4 yrs)" selected>Nursery (3–4 yrs)</option>
+            <option value="LKG (4-5 yrs)">LKG (4–5 yrs)</option>
+            <option value="UKG (5-6 yrs)">UKG (5–6 yrs)</option>
+            <option value="Class 1-2 (6-8 yrs)">Class 1–2 (6–8 yrs)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-yellow" style="width: 100%; justify-content: center; font-size: 15px; margin-top: 6px;" data-i18n="loginSubmitBtn">
+          Log In &amp; Unlock Perks ✨
+        </button>
+      </form>
+
+      <small style="color: var(--ink-muted); font-size: 11px; margin-top: 12px; display: block;" data-i18n="loginSkipNote">
+        Quick 10-second login • No password needed
+      </small>
     </div>
   </div>
 

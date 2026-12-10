@@ -12,12 +12,15 @@ const state = {
   currentSort: 'featured',
   cart: JSON.parse(localStorage.getItem('kidguru_cart') || '[]'),
   appliedCoupon: JSON.parse(localStorage.getItem('kidguru_coupon') || 'null'),
+  lang: localStorage.getItem('kidguru_lang') || 'en',
+  user: JSON.parse(localStorage.getItem('kidguru_user') || 'null'),
   previewingProductId: null,
   activePreviewPageIndex: 0
 };
 
-// Global Lenis Instance
+// Global Lenis Instance & Login Popup Timer
 let lenisInstance = null;
+let loginPopupTimer = null;
 
 // ==========================================================================
 // LENIS SMOOTH SCROLL INITIALIZATION
@@ -61,18 +64,256 @@ function resumeLenisScroll() {
 // ==========================================================================
 function initApp() {
   initLenisSmoothScroll();
+  applyLanguage();
   renderSubChips();
   renderProducts();
+  renderGallery();
   updateCartCounters();
+  updateLoginUI();
   setupEventListeners();
   initScrollReveal();
   initCounterAnimation();
   initButtonRipples();
   initCardTilt();
+  startLoginPopupTimer();
 
   // Set current year in footer
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
+// ==========================================================================
+// BILINGUAL (ENGLISH / HINDI) LANGUAGE ENGINE
+// ==========================================================================
+function t(key) {
+  const dict = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[state.lang]) || (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS.en) || {};
+  return dict[key] || key;
+}
+
+function setLanguage(lang) {
+  if (lang !== 'en' && lang !== 'hi') return;
+  state.lang = lang;
+  localStorage.setItem('kidguru_lang', lang);
+  applyLanguage();
+  renderSubChips();
+  renderProducts();
+  renderGallery();
+  renderCartDrawer();
+  updateLoginUI();
+  showToast(lang === 'hi' ? 'भाषा हिंदी में बदल दी गई है ✨' : 'Language switched to English ✨');
+}
+
+function applyLanguage() {
+  document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const val = t(key);
+    if (val) el.placeholder = val;
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === state.lang);
+  });
+}
+
+// ==========================================================================
+// AUTHENTICATION & 55-SECOND RECURRING LOGIN POP-UP
+// ==========================================================================
+function startLoginPopupTimer() {
+  stopLoginPopupTimer();
+  if (state.user) return;
+
+  // Pop-up every 55 seconds (within 50-60s range) until the user logs in
+  loginPopupTimer = setInterval(() => {
+    if (state.user) {
+      stopLoginPopupTimer();
+      return;
+    }
+
+    const anyModalOpen = document.querySelector('.modal-backdrop.active, .drawer-backdrop.active');
+    if (!anyModalOpen) {
+      openLoginModal(true);
+    }
+  }, 55000);
+}
+
+function stopLoginPopupTimer() {
+  if (loginPopupTimer) {
+    clearInterval(loginPopupTimer);
+    loginPopupTimer = null;
+  }
+}
+
+function openLoginModal(isAutoPopup = false) {
+  const modal = document.getElementById('loginModalBackdrop');
+  if (!modal) return;
+
+  const autoNote = document.getElementById('loginAutoBadge');
+  if (autoNote) {
+    autoNote.style.display = isAutoPopup ? 'inline-block' : 'none';
+  }
+
+  modal.classList.add('active');
+  pauseLenisScroll();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLoginModal() {
+  const modal = document.getElementById('loginModalBackdrop');
+  if (modal) {
+    modal.classList.remove('active');
+    resumeLenisScroll();
+    document.body.style.overflow = '';
+  }
+}
+
+function handleLoginTriggerClick() {
+  if (state.user) {
+    logoutUser();
+  } else {
+    openLoginModal(false);
+  }
+}
+
+function submitLoginForm(e) {
+  e.preventDefault();
+  const nameInput = document.getElementById('loginUserName');
+  const contactInput = document.getElementById('loginUserContact');
+  const classInput = document.getElementById('loginUserClass');
+
+  const name = nameInput ? nameInput.value.trim() : '';
+  const contact = contactInput ? contactInput.value.trim() : '';
+  const childClass = classInput ? classInput.value : 'Nursery';
+
+  if (!name || !contact) {
+    showToast(state.lang === 'hi' ? 'कृपया नाम और नंबर/ईमेल भरें' : 'Please enter your name and mobile/email');
+    return;
+  }
+
+  state.user = {
+    name,
+    contact,
+    childClass,
+    loggedInAt: new Date().toISOString()
+  };
+
+  localStorage.setItem('kidguru_user', JSON.stringify(state.user));
+  stopLoginPopupTimer();
+  updateLoginUI();
+  closeLoginModal();
+  triggerConfetti();
+
+  const firstName = name.split(' ')[0];
+  showToast(
+    state.lang === 'hi'
+      ? `स्वागत है, ${firstName}! लॉग इन सफल रहा 🎉`
+      : `Welcome, ${firstName}! Logged in successfully 🎉`
+  );
+}
+
+function logoutUser() {
+  state.user = null;
+  localStorage.removeItem('kidguru_user');
+  updateLoginUI();
+  startLoginPopupTimer();
+  showToast(state.lang === 'hi' ? 'लॉग आउट हो गया है' : 'Logged out successfully');
+}
+
+function updateLoginUI() {
+  const navBtn = document.getElementById('headerLoginBtn');
+  const mobBtn = document.getElementById('mobDrawerLoginBtn');
+
+  if (state.user) {
+    const firstName = state.user.name.split(' ')[0];
+    const shortLabel = `👤 ${firstName} ✕`;
+    const fullLabel = `👤 ${firstName} (${t('navLogout')})`;
+    if (navBtn) {
+      navBtn.textContent = shortLabel;
+      navBtn.title = t('navLogout');
+      navBtn.classList.add('logged-in');
+    }
+    if (mobBtn) {
+      mobBtn.textContent = fullLabel;
+    }
+  } else {
+    const label = `👤 ${t('navLogin')}`;
+    if (navBtn) {
+      navBtn.textContent = label;
+      navBtn.title = t('navLogin');
+      navBtn.classList.remove('logged-in');
+    }
+    if (mobBtn) {
+      mobBtn.textContent = label;
+    }
+  }
+}
+
+// ==========================================================================
+// MOBILE NAVIGATION DRAWER & GALLERY & ASK US
+// ==========================================================================
+function toggleMobileMenu() {
+  const drawer = document.getElementById('mobileNavDrawer');
+  if (drawer) drawer.classList.toggle('open');
+}
+
+function closeMobileMenu() {
+  const drawer = document.getElementById('mobileNavDrawer');
+  if (drawer) drawer.classList.remove('open');
+}
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid || typeof GALLERY_ITEMS === 'undefined') return;
+
+  grid.innerHTML = GALLERY_ITEMS.map(item => {
+    const product = PRODUCTS.find(p => p.id === item.productId);
+    const svg = product && product.samplePages && product.samplePages[0] ? product.samplePages[0].previewSvg : '';
+    const title = state.lang === 'hi' ? item.titleHi : item.title;
+    const category = state.lang === 'hi' ? item.categoryHi : item.category;
+    const badge = state.lang === 'hi' ? item.badgeHi : item.badge;
+
+    return `
+      <article class="gallery-card" onclick="openPreviewModal('${item.productId}')">
+        <div class="gallery-thumb" style="--gal-tint: ${item.tint}">
+          <span class="gallery-badge">${badge}</span>
+          ${svg}
+        </div>
+        <div class="gallery-meta">
+          <small>${category}</small>
+          <h4>${title}</h4>
+          <span class="gallery-inspect-cta">${t('galleryInspectBtn')}</span>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function submitAskUsForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('askUserName')?.value.trim() || '';
+  const age = document.getElementById('askChildAge')?.value.trim() || '';
+  const question = document.getElementById('askUserQuestion')?.value.trim() || '';
+
+  if (!question) {
+    showToast(state.lang === 'hi' ? 'कृपया अपना सवाल लिखें' : 'Please enter your question');
+    return;
+  }
+
+  let msg = `${WHATSAPP_CONFIG.defaultGreeting} I have a question from the Kidguru website:\n`;
+  if (name) msg += `*Name:* ${name}\n`;
+  if (age) msg += `*Child Age/Class:* ${age}\n`;
+  msg += `*Question:* ${question}`;
+
+  window.open(`https://wa.me/${WHATSAPP_CONFIG.phoneNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+  showToast(state.lang === 'hi' ? 'WhatsApp पर सवाल भेजा जा रहा है 💬' : 'Opening WhatsApp to send your question 💬');
+  e.target.reset();
 }
 
 // ==========================================================================
@@ -341,9 +582,11 @@ function renderProducts() {
   if (clearBtn) clearBtn.style.display = isFiltered ? 'inline-block' : 'none';
 
   if (statusEl) {
-    let msg = `Showing ${filtered.length} learning pack${filtered.length === 1 ? '' : 's'}`;
-    if (state.currentSubChip !== 'all') msg += ` in "${state.currentSubChip}"`;
-    if (state.searchQuery) msg += ` matching "${state.searchQuery}"`;
+    let msg = state.lang === 'hi'
+      ? `${filtered.length} लर्निंग पैक्स दिखाए जा रहे हैं`
+      : `Showing ${filtered.length} learning pack${filtered.length === 1 ? '' : 's'}`;
+    if (state.currentSubChip !== 'all') msg += state.lang === 'hi' ? ` ("${state.currentSubChip}")` : ` in "${state.currentSubChip}"`;
+    if (state.searchQuery) msg += state.lang === 'hi' ? ` — "${state.searchQuery}"` : ` matching "${state.searchQuery}"`;
     statusEl.textContent = msg;
   }
 
@@ -384,9 +627,9 @@ function renderProducts() {
             </div>
 
             <div class="card-actions-group">
-              <button class="btn-card-preview" onclick="openPreviewModal('${p.id}')">Preview</button>
+              <button class="btn-card-preview" onclick="openPreviewModal('${p.id}')">${t('previewBtn')}</button>
               <button class="btn-card-add ${inCart ? 'added-state' : ''}" onclick="handleAddToCart('${p.id}')">
-                ${inCart ? '✓ Added' : '+ Add'}
+                ${inCart ? t('addedBtn') : t('addBtn')}
               </button>
             </div>
           </div>
@@ -969,6 +1212,7 @@ function setupEventListeners() {
     if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer();
     if (e.target.id === 'previewModalBackdrop') closePreviewModal();
     if (e.target.id === 'freeLeadModalBackdrop') closeFreeLeadModal();
+    if (e.target.id === 'loginModalBackdrop') closeLoginModal();
   });
 
   // Escape key to close modals
@@ -977,6 +1221,8 @@ function setupEventListeners() {
       closeCartDrawer();
       closePreviewModal();
       closeFreeLeadModal();
+      closeLoginModal();
+      closeMobileMenu();
     }
   });
 
