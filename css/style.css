@@ -292,21 +292,22 @@ svg {
 }
 
 /* ==========================================================================
-   HEADER & NAVIGATION
+   HEADER & DEDICATED RESPONSIVE NAVBAR
    ========================================================================== */
 header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 4px 18px rgba(9, 28, 68, 0.04);
   transition: all 0.2s ease;
 }
 
 .nav {
-  height: 72px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -318,29 +319,44 @@ header {
   align-items: center;
   gap: 8px;
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--navy);
   flex-shrink: 0;
 }
 
-@media (min-width: 1120px) {
+.brand-subtag {
+  display: none;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--blue);
+  background: var(--blue-subtle);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.2px;
+}
+
+@media (min-width: 640px) {
   .brand {
-    font-size: 28px;
+    font-size: 26px;
     gap: 10px;
+  }
+  .brand-subtag {
+    display: inline-block;
   }
 }
 
 .logo-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   background: linear-gradient(135deg, #1fa2ff, #12d8fa);
   color: white;
   display: grid;
   place-items: center;
-  font-size: 22px;
+  font-size: 20px;
   box-shadow: 0 6px 14px rgba(21, 121, 208, 0.26);
   transition: transform 0.2s ease;
 }
@@ -349,53 +365,73 @@ header {
   transform: rotate(-6deg) scale(1.05);
 }
 
-.nav-links {
-  display: none;
-  align-items: center;
-  gap: 14px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink-secondary);
-  white-space: nowrap;
+/* Dedicated Always-Visible Pill Navbar Row */
+.site-navbar-wrap {
+  border-top: 1px solid var(--border-subtle);
+  background: #f8fbff;
 }
 
-@media (min-width: 960px) {
-  .nav-links {
-    display: flex;
-    gap: 16px;
-  }
+.site-navbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 7px 0;
+}
+
+.site-navbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 1120px) {
-  .nav-links {
-    gap: 22px;
-    font-size: 14px;
+  .site-navbar {
+    justify-content: center;
+    gap: 8px;
   }
 }
 
-.nav-links a {
-  position: relative;
-  transition: color 0.18s ease;
+.navbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
 }
 
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--blue);
-  transition: width 0.2s ease;
-  border-radius: 2px;
+@media (min-width: 1120px) {
+  .navbar-link {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
 }
 
-.nav-links a:hover {
+.navbar-link:hover {
   color: var(--blue);
+  background: #ffffff;
+  border-color: var(--border-light);
 }
 
-.nav-links a:hover::after {
-  width: 100%;
+.navbar-link.active {
+  background: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(9, 28, 68, 0.18);
+}
+
+/* Anchor Offset for Sticky Two-Row Header */
+main[id],
+section[id],
+div[id].contact-card {
+  scroll-margin-top: 128px;
 }
 
 .nav-actions {
@@ -413,6 +449,7 @@ header {
   border-radius: var(--radius-full);
   padding: 3px;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .lang-btn {
@@ -421,7 +458,7 @@ header {
   color: var(--ink-secondary);
   font-size: 11px;
   font-weight: 800;
-  padding: 5px 9px;
+  padding: 4px 8px;
   border-radius: var(--radius-full);
   cursor: pointer;
   transition: all 0.18s ease;
@@ -433,25 +470,27 @@ header {
   box-shadow: 0 2px 6px rgba(9, 28, 68, 0.22);
 }
 
-/* Login Header Button & User Pill */
+/* Login Header Button & User Pill (Always Visible on Mobile & Desktop) */
 .btn-login-nav {
-  display: none;
+  display: inline-flex;
   background: white;
   border: 1.5px solid #cbd9eb;
   color: var(--navy);
   font-weight: 800;
-  font-size: 13px;
-  padding: 8px 14px;
+  font-size: 12px;
+  padding: 7px 11px;
   border-radius: var(--radius-full);
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: all 0.2s ease;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
   .btn-login-nav {
-    display: inline-flex;
+    font-size: 13px;
+    padding: 7px 14px;
   }
 }
 
@@ -465,60 +504,6 @@ header {
   background: var(--green-subtle);
   border-color: #9ae6b4;
   color: #0d7a4b;
-}
-
-/* Mobile Menu Button */
-.mobile-menu-btn {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-light);
-  background: #f5f9ff;
-  color: var(--navy);
-  font-size: 19px;
-}
-
-@media (min-width: 960px) {
-  .mobile-menu-btn {
-    display: none;
-  }
-}
-
-/* Mobile Slide-Down Drawer Menu */
-.mobile-nav-drawer {
-  display: none;
-  background: rgba(255, 255, 255, 0.98);
-  border-bottom: 1px solid var(--border-light);
-  padding: 14px 4%;
-  box-shadow: var(--shadow-md);
-}
-
-.mobile-nav-drawer.open {
-  display: block;
-}
-
-.mobile-nav-links-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.mobile-nav-links-grid a,
-.mobile-nav-links-grid button {
-  background: #f4f8fe;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--navy);
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .btn-claim-free {
@@ -537,15 +522,9 @@ header {
   transition: all 0.2s ease;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 820px) {
   .btn-claim-free {
     display: inline-flex;
-  }
-}
-
-@media (min-width: 960px) and (max-width: 1140px) {
-  .btn-claim-free {
-    display: none;
   }
 }
 

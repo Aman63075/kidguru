@@ -72,6 +72,7 @@ function initApp() {
   updateLoginUI();
   setupEventListeners();
   initScrollReveal();
+  initScrollSpy();
   initCounterAnimation();
   initButtonRipples();
   initCardTilt();
@@ -80,6 +81,65 @@ function initApp() {
   // Set current year in footer
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
+function navigateToSection(event, targetId) {
+  if (event) event.preventDefault();
+  const target = document.getElementById(targetId);
+  if (!target) return;
+
+  // Ensure target section is visible immediately
+  target.classList.add('is-visible');
+
+  // Update active navbar link immediately
+  document.querySelectorAll('.navbar-link').forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === `#${targetId}`);
+  });
+
+  // Update URL hash cleanly without browser jump
+  if (history.replaceState) {
+    history.replaceState(null, '', `#${targetId}`);
+  }
+
+  // Calculate exact target Y accounting for sticky 2-row header
+  const headerEl = document.querySelector('header');
+  const headerOffset = headerEl ? headerEl.offsetHeight + 12 : 126;
+  const targetY = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headerOffset));
+
+  // Use native compositor smooth scroll so navigation works reliably across all browsers & devices,
+  // while Lenis syncs automatically via onNativeScroll
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+  if (lenisInstance) {
+    lenisInstance.start();
+    setTimeout(() => {
+      if (lenisInstance) lenisInstance.resize();
+    }, 650);
+  }
+}
+
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.navbar-link'));
+  if (!navLinks.length || !('IntersectionObserver' in window)) return;
+
+  const sectionIds = navLinks
+    .map(l => (l.getAttribute('href') || '').replace('#', ''))
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
 }
 
 // ==========================================================================

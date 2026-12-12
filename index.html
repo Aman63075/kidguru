@@ -39,21 +39,14 @@
     <span class="badge-lead" data-i18n="announcementBadge">🎁 20 FREE SHEETS INSIDE</span>
   </aside>
 
-  <!-- Main Sticky Header -->
+  <!-- Main Sticky Header & Dedicated Navbar -->
   <header>
     <div class="container nav">
-      <a href="#home" class="brand" aria-label="Kidguru Homepage">
+      <a href="#home" onclick="navigateToSection(event, 'home')" class="brand" aria-label="Kidguru Homepage">
         <span class="logo-badge">✦</span>
         <span>Kidguru</span>
+        <span class="brand-subtag">Ages 2–8+</span>
       </a>
-
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#worksheetsCatalog" data-i18n="navWorksheets">Worksheets</a>
-        <a href="#gallerySection" data-i18n="navGallery">Gallery</a>
-        <a href="#aboutSection" data-i18n="navAbout">About Us</a>
-        <a href="#askContactSection" data-i18n="navAsk">Ask Us</a>
-        <a href="#contactCard" data-i18n="navContact">Contact Us</a>
-      </nav>
 
       <div class="nav-actions">
         <!-- Bilingual Switcher (English / हिंदी) -->
@@ -74,23 +67,40 @@
           🛒
           <span class="cart-count-pill" id="headerCartCounter">0</span>
         </button>
-
-        <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu">
-          ☰
-        </button>
       </div>
     </div>
 
-    <!-- Mobile Quick Slide-Down Navigation -->
-    <div class="mobile-nav-drawer" id="mobileNavDrawer">
-      <div class="mobile-nav-links-grid">
-        <a href="#worksheetsCatalog" onclick="closeMobileMenu()" data-i18n="navWorksheets">📚 Worksheets</a>
-        <a href="#gallerySection" onclick="closeMobileMenu()" data-i18n="navGallery">🖼️ Gallery</a>
-        <a href="#aboutSection" onclick="closeMobileMenu()" data-i18n="navAbout">🌟 About Us</a>
-        <a href="#askContactSection" onclick="closeMobileMenu()" data-i18n="navAsk">💬 Ask Us</a>
-        <a href="#contactCard" onclick="closeMobileMenu()" data-i18n="navContact">📞 Contact Us</a>
-        <button type="button" id="mobDrawerLoginBtn" onclick="closeMobileMenu(); handleLoginTriggerClick();">👤 Log in</button>
-      </div>
+    <!-- Dedicated Always-Visible Navigation Bar -->
+    <div class="site-navbar-wrap">
+      <nav class="container site-navbar" aria-label="Main Navbar">
+        <a href="#home" onclick="navigateToSection(event, 'home')" class="navbar-link active">
+          🏠 <span data-i18n="navHome">Home</span>
+        </a>
+        <a href="#worksheetsCatalog" onclick="navigateToSection(event, 'worksheetsCatalog')" class="navbar-link">
+          📚 <span data-i18n="navWorksheets">Worksheets</span>
+        </a>
+        <a href="#howItWorksSection" onclick="navigateToSection(event, 'howItWorksSection')" class="navbar-link">
+          ⚙️ <span data-i18n="navHow">How It Works</span>
+        </a>
+        <a href="#whyTrustSection" onclick="navigateToSection(event, 'whyTrustSection')" class="navbar-link">
+          ❤️ <span data-i18n="navWhy">Why Kidguru</span>
+        </a>
+        <a href="#gallerySection" onclick="navigateToSection(event, 'gallerySection')" class="navbar-link">
+          🖼️ <span data-i18n="navGallery">Gallery</span>
+        </a>
+        <a href="#aboutSection" onclick="navigateToSection(event, 'aboutSection')" class="navbar-link">
+          🌟 <span data-i18n="navAbout">About Us</span>
+        </a>
+        <a href="#askContactSection" onclick="navigateToSection(event, 'askContactSection')" class="navbar-link">
+          💬 <span data-i18n="navAsk">Ask Us</span>
+        </a>
+        <a href="#contactCard" onclick="navigateToSection(event, 'contactCard')" class="navbar-link">
+          📞 <span data-i18n="navContact">Contact Us</span>
+        </a>
+        <a href="#faqSection" onclick="navigateToSection(event, 'faqSection')" class="navbar-link">
+          ❓ <span data-i18n="navFaq">FAQ</span>
+        </a>
+      </nav>
     </div>
   </header>
 
@@ -115,7 +125,7 @@
 
           <div class="hero-buttons">
             <button class="btn btn-yellow" data-i18n="heroExploreBtn"
-              onclick="document.getElementById('worksheetsCatalog').scrollIntoView({behavior:'smooth'})">
+              onclick="navigateToSection(event, 'worksheetsCatalog')">
               Explore Learning Packs →
             </button>
             <button class="btn btn-outline" data-i18n="heroFreeBtn" onclick="openFreeLeadModal()">
@@ -632,10 +642,11 @@
 
         <div>
           <h4>Explore Kidguru</h4>
-          <p><a href="#worksheetsCatalog" onclick="selectPrimaryTab('class')">Nursery, LKG, UKG Packs</a></p>
-          <p><a href="#gallerySection">Worksheet Gallery</a></p>
-          <p><a href="#aboutSection">About Us</a></p>
-          <p><a href="#askContactSection">Ask Us &amp; Contact</a></p>
+          <p><a href="#worksheetsCatalog" onclick="selectPrimaryTab('class'); navigateToSection(event, 'worksheetsCatalog')">Nursery, LKG, UKG Packs</a></p>
+          <p><a href="#howItWorksSection" onclick="navigateToSection(event, 'howItWorksSection')">How Kidguru Works</a></p>
+          <p><a href="#gallerySection" onclick="navigateToSection(event, 'gallerySection')">Worksheet Gallery</a></p>
+          <p><a href="#aboutSection" onclick="navigateToSection(event, 'aboutSection')">About Us</a></p>
+          <p><a href="#askContactSection" onclick="navigateToSection(event, 'askContactSection')">Ask Us &amp; Contact</a></p>
         </div>
 
         <div>
@@ -656,12 +667,12 @@
 
   <!-- Mobile Sticky Bottom Navigation Bar -->
   <nav class="mobile-bottom-bar" aria-label="Mobile Bottom Navigation">
-    <button class="mob-nav-btn active" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <button class="mob-nav-btn active" onclick="navigateToSection(event, 'home')">
       <span class="mob-nav-icon">🏠</span>
       <span data-i18n="mobHome">Home</span>
     </button>
     <button class="mob-nav-btn"
-      onclick="selectPrimaryTab('class'); document.getElementById('worksheetsCatalog').scrollIntoView({behavior:'smooth'})">
+      onclick="selectPrimaryTab('class'); navigateToSection(event, 'worksheetsCatalog')">
       <span class="mob-nav-icon">🎒</span>
       <span data-i18n="mobClass">By Class</span>
     </button>

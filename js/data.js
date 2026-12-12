@@ -255,16 +255,16 @@ const PRODUCTS = [
           <text x="100" y="22" font-size="11" font-weight="bold" fill="#0d2352" text-anchor="middle">Count and Circle the Correct Number</text>
           <!-- Box 1 -->
           <rect x="25" y="38" width="150" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-          <text x="40" y="64" font-size="18">⭐⭐⭐</text>
-          <text x="135" y="65" font-size="14" font-weight="bold" fill="#1583d8">[ 2 ]  [ 3 ]  [ 4 ]</text>
+          <text x="34" y="64" font-size="16">⭐⭐⭐</text>
+          <text x="108" y="64" font-size="12" font-weight="bold" fill="#1583d8">[2] [3] [4]</text>
           <!-- Box 2 -->
           <rect x="25" y="88" width="150" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-          <text x="40" y="114" font-size="18">🍎🍎🍎🍎</text>
-          <text x="135" y="115" font-size="14" font-weight="bold" fill="#119a60">[ 3 ]  [ 4 ]  [ 5 ]</text>
+          <text x="34" y="114" font-size="15">🍎🍎🍎🍎</text>
+          <text x="108" y="114" font-size="12" font-weight="bold" fill="#119a60">[3] [4] [5]</text>
           <!-- Box 3 -->
           <rect x="25" y="138" width="150" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-          <text x="40" y="164" font-size="18">🐟🐟</text>
-          <text x="135" y="165" font-size="14" font-weight="bold" fill="#f59e0b">[ 1 ]  [ 2 ]  [ 6 ]</text>
+          <text x="34" y="164" font-size="16">🐟🐟</text>
+          <text x="108" y="164" font-size="12" font-weight="bold" fill="#f59e0b">[1] [2] [6]</text>
           <text x="100" y="210" font-size="10" fill="#64748b" text-anchor="middle">Complete the Number Line: 1, 2, __, 4, 5</text>
         </svg>`
       }
@@ -937,11 +937,15 @@ const TRANSLATIONS = {
   en: {
     announcement: "⚡ Instant PDF Download on WhatsApp | Pan-India Courier for Printed Books",
     announcementBadge: "🎁 20 FREE SHEETS INSIDE",
+    navHome: "Home",
     navWorksheets: "Worksheets",
+    navHow: "How It Works",
+    navWhy: "Why Kidguru",
     navGallery: "Gallery",
     navAbout: "About Us",
     navAsk: "Ask Us",
     navContact: "Contact Us",
+    navFaq: "FAQ",
     navLogin: "Log in",
     navLogout: "Logout",
     navFreeBtn: "20 Free Sheets",
@@ -1063,11 +1067,15 @@ const TRANSLATIONS = {
   hi: {
     announcement: "⚡ व्हाट्सऐप पर तुरंत PDF डाउनलोड | प्रिंटेड बुक्स की पूरे भारत में डिलीवरी",
     announcementBadge: "🎁 20 फ्री वर्कशीट्स अंदर",
+    navHome: "होम",
     navWorksheets: "वर्कशीट्स",
+    navHow: "प्रोसेस",
+    navWhy: "क्यों चुनें?",
     navGallery: "गैलरी",
     navAbout: "हमारे बारे में",
     navAsk: "सवाल पूछें",
     navContact: "संपर्क करें",
+    navFaq: "FAQ",
     navLogin: "लॉग इन",
     navLogout: "लॉग आउट",
     navFreeBtn: "20 फ्री शीट्स",
