@@ -1,7 +1,7 @@
 /**
  * Kidguru Application Logic
  * E-Commerce Shopping Engine, 4-Way Taxonomy Filter, Preview & Modals
- * Integrated with Lenis Smooth Momentum Scroll & Interactive Micro-Animations
+ * Native Smooth Scroll & Interactive Micro-Animations
  */
 
 // Application State
@@ -18,52 +18,13 @@ const state = {
   activePreviewPageIndex: 0
 };
 
-// Global Lenis Instance & Login Popup Timer
-let lenisInstance = null;
+// Global Login Popup Timer
 let loginPopupTimer = null;
-
-// ==========================================================================
-// LENIS SMOOTH SCROLL INITIALIZATION
-// ==========================================================================
-function initLenisSmoothScroll() {
-  if (typeof Lenis !== 'undefined') {
-    lenisInstance = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.05,
-      touchMultiplier: 1.8,
-      infinite: false
-    });
-
-    function raf(time) {
-      if (lenisInstance) {
-        lenisInstance.raf(time);
-        requestAnimationFrame(raf);
-      }
-    }
-    requestAnimationFrame(raf);
-    console.log('✓ Lenis smooth scrolling initialized successfully!');
-  } else {
-    console.log('ℹ Native smooth scrolling active (Lenis CDN fallback).');
-  }
-}
-
-function pauseLenisScroll() {
-  if (lenisInstance) lenisInstance.stop();
-}
-
-function resumeLenisScroll() {
-  if (lenisInstance) lenisInstance.start();
-}
 
 // ==========================================================================
 // INITIALIZATION
 // ==========================================================================
 function initApp() {
-  initLenisSmoothScroll();
   applyLanguage();
   renderSubChips();
   renderProducts();
@@ -81,6 +42,14 @@ function initApp() {
   // Set current year in footer
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
+function pauseBodyScroll() {
+  document.body.style.overflow = 'hidden';
+}
+
+function resumeBodyScroll() {
+  document.body.style.overflow = '';
 }
 
 function navigateToSection(event, targetId) {
@@ -106,15 +75,8 @@ function navigateToSection(event, targetId) {
   const headerOffset = headerEl ? headerEl.offsetHeight + 12 : 126;
   const targetY = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headerOffset));
 
-  // Use native compositor smooth scroll so navigation works reliably across all browsers & devices,
-  // while Lenis syncs automatically via onNativeScroll
+  // Native smooth compositor scroll (reliable across mouse wheel, trackpad, touch, and clicks)
   window.scrollTo({ top: targetY, behavior: 'smooth' });
-  if (lenisInstance) {
-    lenisInstance.start();
-    setTimeout(() => {
-      if (lenisInstance) lenisInstance.resize();
-    }, 650);
-  }
 }
 
 function initScrollSpy() {
@@ -221,16 +183,14 @@ function openLoginModal(isAutoPopup = false) {
   }
 
   modal.classList.add('active');
-  pauseLenisScroll();
-  document.body.style.overflow = 'hidden';
+  pauseBodyScroll();
 }
 
 function closeLoginModal() {
   const modal = document.getElementById('loginModalBackdrop');
   if (modal) {
     modal.classList.remove('active');
-    resumeLenisScroll();
-    document.body.style.overflow = '';
+    resumeBodyScroll();
   }
 }
 
@@ -793,7 +753,7 @@ function openCartDrawer() {
   const drawer = document.getElementById('cartDrawerBackdrop');
   if (drawer) {
     drawer.classList.add('active');
-    pauseLenisScroll();
+    pauseBodyScroll();
     document.body.style.overflow = 'hidden';
   }
 }
@@ -802,8 +762,7 @@ function closeCartDrawer() {
   const drawer = document.getElementById('cartDrawerBackdrop');
   if (drawer) {
     drawer.classList.remove('active');
-    resumeLenisScroll();
-    document.body.style.overflow = '';
+    resumeBodyScroll();
   }
 }
 
@@ -1040,7 +999,7 @@ function openPreviewModal(productId) {
   const modal = document.getElementById('previewModalBackdrop');
   if (modal) {
     modal.classList.add('active');
-    pauseLenisScroll();
+    pauseBodyScroll();
     document.body.style.overflow = 'hidden';
   }
 }
@@ -1117,8 +1076,7 @@ function closePreviewModal() {
   const modal = document.getElementById('previewModalBackdrop');
   if (modal) {
     modal.classList.remove('active');
-    resumeLenisScroll();
-    document.body.style.overflow = '';
+    resumeBodyScroll();
   }
 }
 
@@ -1129,7 +1087,7 @@ function openFreeLeadModal() {
   const modal = document.getElementById('freeLeadModalBackdrop');
   if (modal) {
     modal.classList.add('active');
-    pauseLenisScroll();
+    pauseBodyScroll();
     document.body.style.overflow = 'hidden';
   }
 }
@@ -1138,8 +1096,7 @@ function closeFreeLeadModal() {
   const modal = document.getElementById('freeLeadModalBackdrop');
   if (modal) {
     modal.classList.remove('active');
-    resumeLenisScroll();
-    document.body.style.overflow = '';
+    resumeBodyScroll();
   }
 }
 

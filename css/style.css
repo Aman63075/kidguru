@@ -1,7 +1,7 @@
 /* ==========================================================================
    KIDGURU LEARNING — MODERN DTC E-COMMERCE STYLESHEET
    Design System: Playful, Trusted, Clean, Fluid & Mobile-First
-   Integrated with Lenis Momentum Smooth Scroll
+   Native Hardware-Accelerated Smooth Scroll
    ========================================================================== */
 
 :root {
@@ -53,27 +53,12 @@
 }
 
 /* ==========================================================================
-   LENIS SMOOTH SCROLL INTEGRATION
+   NATIVE SMOOTH SCROLLING
    ========================================================================== */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* ==========================================================================
@@ -137,10 +122,6 @@ html.lenis body {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
 }
 
 body {
