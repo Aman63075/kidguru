@@ -346,10 +346,12 @@ header {
   transform: rotate(-6deg) scale(1.05);
 }
 
-/* Dedicated Always-Visible Pill Navbar Row */
+/* Dedicated Always-Visible High-Visibility Navbar Row */
 .site-navbar-wrap {
-  border-top: 1px solid var(--border-subtle);
-  background: #f8fbff;
+  background: linear-gradient(90deg, #0b2459 0%, #1453a8 50%, #0b2459 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 2.5px solid var(--yellow);
+  box-shadow: 0 6px 18px rgba(9, 28, 68, 0.16);
 }
 
 .site-navbar {
@@ -359,7 +361,7 @@ header {
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding: 7px 0;
+  padding: 8px 0;
 }
 
 .site-navbar::-webkit-scrollbar {
@@ -377,35 +379,39 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: var(--radius-full);
   font-size: 12px;
   font-weight: 700;
-  color: var(--ink-secondary);
+  color: rgba(255, 255, 255, 0.92);
   white-space: nowrap;
   flex-shrink: 0;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
   transition: all 0.18s ease;
 }
 
 @media (min-width: 1120px) {
   .navbar-link {
-    padding: 6px 12px;
+    padding: 6px 13px;
     font-size: 12.5px;
     gap: 5px;
   }
 }
 
 .navbar-link:hover {
-  color: var(--blue);
-  background: #ffffff;
-  border-color: var(--border-light);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
 }
 
 .navbar-link.active {
-  background: var(--navy);
-  color: #ffffff;
-  box-shadow: 0 3px 10px rgba(9, 28, 68, 0.18);
+  background: var(--yellow);
+  color: var(--navy);
+  border-color: var(--yellow);
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
 }
 
 /* Anchor Offset for Sticky Two-Row Header */
