@@ -247,7 +247,7 @@ svg {
    ANNOUNCEMENT TOP BAR
    ========================================================================== */
 .announcement-bar {
-  background: linear-gradient(90deg, #091c44, #122b64, #194092);
+  background: linear-gradient(90deg, #030a1a, #071534, #030a1a);
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -346,12 +346,12 @@ header {
   transform: rotate(-6deg) scale(1.05);
 }
 
-/* Dedicated Always-Visible High-Visibility Navbar Row */
+/* Dedicated Always-Visible High-Visibility Dark Navbar Row */
 .site-navbar-wrap {
-  background: linear-gradient(90deg, #0b2459 0%, #1453a8 50%, #0b2459 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(90deg, #040e24 0%, #091d46 50%, #040e24 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 2.5px solid var(--yellow);
-  box-shadow: 0 6px 18px rgba(9, 28, 68, 0.16);
+  box-shadow: 0 8px 22px rgba(4, 14, 36, 0.28);
 }
 
 .site-navbar {
@@ -383,11 +383,11 @@ header {
   border-radius: var(--radius-full);
   font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
+  color: #f8fbff;
   white-space: nowrap;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
   transition: all 0.18s ease;
 }
 
